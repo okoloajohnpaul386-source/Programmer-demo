@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tega's Cake | Custom Cake Inquiry</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fffef7; color:#2d2a24; }
+    h1,h2,h3,.logo { font-family:'Playfair Display',serif; font-weight:500; }
+    .container { max-width:1280px; margin:0 auto; padding:0 24px; }
+    .navbar { background:rgba(255,252,245,0.96); backdrop-filter:blur(8px); position:sticky; top:0; z-index:100; border-bottom:1px solid #f3e5d8; padding:16px 0; }
+    .nav-container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .logo a { font-size:1.8rem; font-weight:600; text-decoration:none; color:#b45f3b; }
+    .logo span { font-size:1rem; background:#f9e5cf; padding:2px 8px; border-radius:40px; font-family:'Inter',sans-serif; margin-left:6px; }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { text-decoration:none; font-weight:500; color:#4a3729; }
+    .nav-links a:hover { color:#b45f3b; }
+    .btn-primary { background:#b45f3b; color:white; border:none; padding:12px 28px; border-radius:40px; font-weight:600; cursor:pointer; display:inline-block; text-decoration:none; }
+    .btn-primary:hover { background:#934e2f; }
+    .btn-outline { background:transparent; border:2px solid #b45f3b; color:#b45f3b; padding:10px 24px; border-radius:40px; font-weight:600; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn-outline:hover { background:#b45f3b; color:white; }
+    .hero { background:linear-gradient(135deg,#fff3e8,#ffe8dc); padding:70px 0 80px; text-align:center; }
+    .hero h1 { font-size:3.2rem; color:#3e2a21; }
+    .hero p { font-size:1.2rem; max-width:620px; margin:0 auto 28px; color:#5c4a3a; }
+    section { padding:80px 0; }
+    .section-title { text-align:center; font-size:2.3rem; margin-bottom:16px; color:#3e2a21; }
+    .section-sub { text-align:center; color:#8b6b55; margin-bottom:48px; }
+    .form-card { background:white; border-radius:48px; padding:40px; box-shadow:0 20px 35px -10px rgba(0,0,0,0.05); border:1px solid #f3e2d4; }
+    .form-grid { display:grid; grid-template-columns:1fr 1fr; gap:24px; }
+    .full-width { grid-column:span 2; }
+    .form-group label { display:block; font-weight:600; margin-bottom:8px; color:#4a3629; }
+    .form-group input, .form-group select, .form-group textarea { width:100%; padding:14px 18px; border:1px solid #e6d5c8; border-radius:28px; font-family:inherit; background:#fefcf9; }
+    .form-group input:focus, .form-group select:focus, .form-group textarea:focus { outline:none; border-color:#b45f3b; box-shadow:0 0 0 3px rgba(180,95,59,0.2); }
+    .submit-area { text-align:center; margin-top:20px; }
+    footer { background:#2d241e; color:#e4cfbe; padding:48px 0 24px; margin-top:20px; }
+    .footer-content { display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px; margin-bottom:32px; }
+    .footer-links a { color:#e4cfbe; text-decoration:none; margin-right:24px; }
+    .social i { font-size:1.5rem; margin-left:16px; cursor:pointer; }
+    .social i:hover { color:#b45f3b; }
+    .copyright { text-align:center; font-size:0.85rem; border-top:1px solid #4f3a2c; padding-top:24px; }
+    @media (max-width:768px){ .nav-container{flex-direction:column;} .nav-links{gap:20px; justify-content:center;} .hero h1{font-size:2.4rem;} .form-grid{grid-template-columns:1fr;} .full-width{grid-column:span 1;} }
+  </style>
+</head>
+<body>
+<header class="navbar"><div class="container nav-container"><div class="logo"><a href="index.html">Tega's Cake <span>handcrafted joy</span></a></div><ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="hours.html">Hours & Map</a></li><li><a href="inquiry.html">Custom Order</a></li></ul></div></header>
+<main><div class="hero"><div class="container"><h1>Create your custom cake</h1><p>Tell us about your vision — we’ll reply within 24h with a quote and design ideas.</p><a href="gallery.html" class="btn-outline" style="background:transparent; border:2px solid #b45f3b; color:#b45f3b; padding:10px 24px; border-radius:40px; text-decoration:none;">View gallery for inspiration</a></div></div>
+<section><div class="container"><div class="form-card">
+  <form id="cakeInquiryForm" action="submit-inquiry.php" method="POST">
+    <div class="form-grid">
+      <div class="form-group"><label>Full name *</label><input type="text" name="name" required placeholder="Your name"></div>
+      <div class="form-group"><label>Email *</label><input type="email" name="email" required placeholder="hello@example.com"></div>
+      <div class="form-group"><label>Phone number</label><input type="tel" name="phone" placeholder="WhatsApp preferred"></div>
+      <div class="form-group"><label>Event date *</label><input type="date" name="eventDate" required></div>
+      <div class="form-group"><label>Cake flavor *</label><select name="flavor" required><option value="">Select flavor</option><option>Vanilla velvet</option><option>Rich chocolate</option><option>Red velvet</option><option>Lemon & elderflower</option><option>Carrot & walnut</option><option>Custom mix (describe below)</option></select></div>
+      <div class="form-group"><label>Size / servings *</label><select name="size" required><option value="">Select size</option><option>6-inch (serves 6-8)</option><option>8-inch (serves 12-16)</option><option>10-inch (serves 20-28)</option><option>Two-tier (serves 30-40)</option><option>Three-tier (serves 50+)</option><option>Cupcake tower (24 pcs)</option></select></div>
+      <div class="form-group full-width"><label>Cake theme / design inspiration</label><input type="text" name="theme" placeholder="e.g., floral, geometric, cartoon, elegant white & gold"></div>
+      <div class="form-group full-width"><label>Special requests (dietary, extra details)</label><textarea rows="3" name="message" placeholder="Tell us about colors, dietary restrictions, or any special wishes..."></textarea></div>
+    </div>
+    <div class="submit-area"><button type="submit" class="btn-primary"><i class="fas fa-cake-candles"></i> Send inquiry</button></div>
+  </form>
+</div></div></section></main>
+<footer><div class="container"><div class="footer-content"><div><h3 style="font-family:'Playfair Display';color:#f3d8c6;">Tega's Cake</h3><p>Handmade with passion in Accra.<br> Woman-owned · custom creations</p></div><div class="footer-links"><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="hours.html">Visit</a><a href="inquiry.html">Order</a></div><div class="social"><i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-whatsapp"></i></div></div><div class="copyright">© 2026 Tega's Cake – Sweet moments, crafted by a woman-led bakery.</div></div></footer>
+</body>
+</html>

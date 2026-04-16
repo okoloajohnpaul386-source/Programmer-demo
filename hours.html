@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tega's Cake | Hours & Location</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+  <style>
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body { font-family:'Inter',sans-serif; background:#fffef7; color:#2d2a24; }
+    h1,h2,h3,.logo { font-family:'Playfair Display',serif; font-weight:500; }
+    .container { max-width:1280px; margin:0 auto; padding:0 24px; }
+    .navbar { background:rgba(255,252,245,0.96); backdrop-filter:blur(8px); position:sticky; top:0; z-index:100; border-bottom:1px solid #f3e5d8; padding:16px 0; }
+    .nav-container { display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px; }
+    .logo a { font-size:1.8rem; font-weight:600; text-decoration:none; color:#b45f3b; }
+    .logo span { font-size:1rem; background:#f9e5cf; padding:2px 8px; border-radius:40px; font-family:'Inter',sans-serif; margin-left:6px; }
+    .nav-links { display:flex; gap:32px; list-style:none; }
+    .nav-links a { text-decoration:none; font-weight:500; color:#4a3729; }
+    .nav-links a:hover { color:#b45f3b; }
+    .btn-primary { background:#b45f3b; color:white; border:none; padding:12px 28px; border-radius:40px; font-weight:600; cursor:pointer; display:inline-block; text-decoration:none; }
+    .btn-primary:hover { background:#934e2f; }
+    .hero { background:linear-gradient(135deg,#fff3e8,#ffe8dc); padding:70px 0 80px; text-align:center; }
+    .hero h1 { font-size:3.2rem; color:#3e2a21; }
+    .hero p { font-size:1.2rem; max-width:620px; margin:0 auto 28px; color:#5c4a3a; }
+    section { padding:80px 0; }
+    .info-row { display:flex; flex-wrap:wrap; gap:40px; background:#fef9f4; border-radius:48px; padding:40px; box-shadow:0 8px 20px rgba(0,0,0,0.02); }
+    .hours-box { flex:1; min-width:220px; }
+    .hours-box h3 { font-size:1.6rem; margin-bottom:24px; display:flex; align-items:center; gap:10px; }
+    .hours-table { width:100%; border-collapse:collapse; }
+    .hours-table td { padding:12px 0; border-bottom:1px solid #eedbcb; }
+    .hours-table td:last-child { text-align:right; font-weight:500; }
+    .map-box { flex:1.5; min-height:320px; border-radius:28px; overflow:hidden; box-shadow:0 6px 14px rgba(0,0,0,0.05); }
+    #cakeMap { height:100%; width:100%; min-height:300px; }
+    footer { background:#2d241e; color:#e4cfbe; padding:48px 0 24px; margin-top:20px; }
+    .footer-content { display:flex; flex-wrap:wrap; justify-content:space-between; gap:32px; margin-bottom:32px; }
+    .footer-links a { color:#e4cfbe; text-decoration:none; margin-right:24px; }
+    .social i { font-size:1.5rem; margin-left:16px; cursor:pointer; }
+    .social i:hover { color:#b45f3b; }
+    .copyright { text-align:center; font-size:0.85rem; border-top:1px solid #4f3a2c; padding-top:24px; }
+    @media (max-width:768px){ .nav-container{flex-direction:column;} .nav-links{gap:20px; justify-content:center;} .hero h1{font-size:2.4rem;} .info-row{flex-direction:column; padding:28px;} }
+  </style>
+</head>
+<body>
+<header class="navbar"><div class="container nav-container"><div class="logo"><a href="index.html">Tega's Cake <span>handcrafted joy</span></a></div><ul class="nav-links"><li><a href="about.html">About</a></li><li><a href="gallery.html">Gallery</a></li><li><a href="hours.html">Hours & Map</a></li><li><a href="inquiry.html">Custom Order</a></li></ul></div></header>
+<main><div class="hero"><div class="container"><h1>Visit or order ahead</h1><p>We’d love to welcome you — stop by for tastings or place a custom order online.</p><a href="inquiry.html" class="btn-primary">Place an order <i class="fas fa-arrow-right"></i></a></div></div>
+<section><div class="container"><div class="info-row"><div class="hours-box"><h3><i class="far fa-clock"></i> Opening hours</h3><table class="hours-table"><tr><td>Monday - Friday</td><td>8:00 AM – 5:00 PM</td></tr><tr><td>Saturday</td><td>9:00 AM – 2:00 PM</td></tr><tr><td>Sunday</td><td>Closed (order pickup by arrangement)</td></tr><tr><td><strong>Holidays</strong></td><td>May vary — follow us on social</td></tr></table><div style="margin-top:28px;"><p><i class="fas fa-map-marker-alt"></i> <strong>📍 Tega's Cake</strong><br>Independence Avenue, Accra - Ghana</p><p><i class="fas fa-phone-alt"></i> <strong>📞</strong> +233 55 123 4567</p><p><i class="fas fa-envelope"></i> <strong>✉️</strong> hello@tegascake.com</p><a href="https://maps.app.goo.gl/o2Hen7SZn1dSjKmbA?g_st=ac" target="_blank" class="btn-outline" style="display:inline-block; margin-top:20px; font-size:0.9rem; background:transparent; border:2px solid #b45f3b; color:#b45f3b; padding:10px 24px; border-radius:40px; text-decoration:none;"><i class="fab fa-google"></i> View on Google Maps</a></div></div><div class="map-box"><div id="cakeMap"></div></div></div></div></section></main>
+<footer><div class="container"><div class="footer-content"><div><h3 style="font-family:'Playfair Display';color:#f3d8c6;">Tega's Cake</h3><p>Handmade with passion in Accra.<br> Woman-owned · custom creations</p></div><div class="footer-links"><a href="about.html">About</a><a href="gallery.html">Gallery</a><a href="hours.html">Visit</a><a href="inquiry.html">Order</a></div><div class="social"><i class="fab fa-instagram"></i><i class="fab fa-facebook"></i><i class="fab fa-whatsapp"></i></div></div><div class="copyright">© 2026 Tega's Cake – Sweet moments, crafted by a woman-led bakery.</div></div></footer>
+<script>
+  const mapContainer = document.getElementById('cakeMap');
+  if(mapContainer){
+    const accraCoords = [5.5605, -0.2050];
+    const map = L.map('cakeMap').setView(accraCoords, 15);
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/light_all/{z}/{x}/{y}{r}.png', { attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OSM</a> &copy; CartoDB', subdomains:'abcd', maxZoom:19 }).addTo(map);
+    const customIcon = L.divIcon({ html: '<i class="fas fa-cake-candles" style="font-size:28px; color:#b45f3b; text-shadow:0 2px 4px rgba(0,0,0,0.2);"></i>', iconSize:[32,32], className:'custom-marker' });
+    L.marker(accraCoords, { icon: customIcon }).addTo(map).bindPopup('<b>Tega\'s Cake</b><br>Independence Avenue, Accra<br>Open Mon-Sat').openPopup();
+  }
+</script>
+</body>
+</html>
